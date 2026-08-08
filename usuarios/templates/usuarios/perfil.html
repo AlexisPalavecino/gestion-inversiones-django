@@ -1,0 +1,105 @@
+
+{% extends "Mercado/base.html" %}
+
+{% block titulo %}
+Mi Perfil
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card card-dashboard shadow-lg">
+
+                <div class="card-header bg-warning text-dark">
+
+                    <h3 class="mb-0">
+                        Mi Perfil
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row mb-3">
+
+                        <div class="col-4 text-warning fw-bold">
+                            Usuario
+                        </div>
+
+                        <div class="col">
+                            {{ usuario.username }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-4 text-warning fw-bold">
+                            Email
+                        </div>
+
+                        <div class="col">
+                            {{ usuario.email|default:"No especificado" }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-4 text-warning fw-bold">
+                            Nombre
+                        </div>
+
+                        <div class="col">
+                            {{ usuario.first_name|default:"No especificado" }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-4">
+
+                        <div class="col-4 text-warning fw-bold">
+                            Apellido
+                        </div>
+
+                        <div class="col">
+                            {{ usuario.last_name|default:"No especificado" }}
+                        </div>
+
+                    </div>
+
+                    <div class="text-center">
+
+                        <a href="{% url 'editar_perfil' %}"
+                           class="btn btn-warning">
+
+                            Editar perfil
+
+                        </a>
+
+                        <a href="{% url 'home' %}"
+                           class="btn btn-secondary">
+
+                            Volver
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

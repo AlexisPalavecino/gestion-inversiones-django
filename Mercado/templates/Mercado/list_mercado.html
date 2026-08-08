@@ -1,0 +1,110 @@
+
+{% extends "Mercado/base.html" %}
+
+{% load static %}
+
+
+{% block titulo %}
+Mercado
+{% endblock %}
+
+{% block contenido %}
+
+
+<body>
+
+<header>
+
+    <div>
+        <h1>Sistema de Gestión de Activos Financieros</h1>
+        
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <div class="card card-dashboard shadow-lg p-4"> 
+            <div class="d-flex justify-content-between align-items-center mb-4"> 
+                <h2 class="mb-0 text-warning"> Listado de Activos </h2> <a href="{% url 'crear_activo' %}" class="btn btn-success"> + Nuevo Activo </a> </div>
+
+        <form method="GET" class="mb-4"> 
+            <div class="input-group"> 
+                <input type="text" class="form-control" name="nombre" placeholder="Buscar por nombre del activo..." value="{{ request.GET.buscar }}" > 
+                <button class="btn btn-warning" type="submit"> Buscar </button> </div> </form>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Nombre</th>
+                    <th>Ticker</th>
+                    <th>ISIN</th>
+                    <th>Código CNV</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for activo in list_mercado %}
+
+                <tr>
+
+                    <td>{{ activo.nombre }}</td>
+
+                    <td>{{ activo.ticker }}</td>
+
+                    <td>{{ activo.ISIN }}</td>
+
+                    <td>{{ activo.Codigo_cnv }}</td>
+
+                    <td>
+
+                        <a href="{% url 'ver_activo' activo.code%}"><button class=" btn btn-primary">
+                            Ver
+                        </button> </a>
+                       
+                        <a href="{% url 'editar_activo' activo.code %}"   class="btn btn-warning">
+                        Editar
+                        </a>
+
+                        <a href="{% url 'consulta_eliminar_activo' activo.code %}"  class="btn btn-danger">
+
+                        Eliminar
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="5" style="text-align:center;padding:30px;">
+                        No existen activos cargados.
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}
+
+
+

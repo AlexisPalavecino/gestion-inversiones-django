@@ -1,0 +1,83 @@
+{% extends "Mercado/base.html" %}
+
+{% block titulo %}
+
+Eliminar Cliente
+
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+
+<div class="card card-dashboard shadow-lg">
+
+<div class="card-header bg-danger text-white">
+
+<h3>
+
+Eliminar Cliente
+
+</h3>
+
+</div>
+
+<div class="card-body text-center">
+
+<h4 class="text-light">
+
+¿Está seguro que desea eliminar a
+
+<strong>
+
+{{ object.nombre }} {{ object.apellido }}
+
+</strong>?
+
+</h4>
+
+<p class="text-secondary">
+
+Esta acción no podrá deshacerse.
+
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="d-flex justify-content-center gap-3">
+
+<button class="btn btn-danger">
+
+Confirmar
+
+</button>
+
+<a href="{% url 'detalle_cliente' object.code %}"
+
+class="btn btn-outline-warning">
+
+Cancelar
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

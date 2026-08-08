@@ -1,0 +1,209 @@
+
+{% extends "Mercado/base.html" %}
+
+{% load static %}
+
+
+{% block titulo %}
+Detalle del Activo
+{% endblock %}
+
+
+<style>
+.card-dashboard{
+
+    background:#1f2937;
+    border:1px solid #374151;
+    border-radius:18px;
+    color:#374151;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+
+}
+
+.card-dashboard .card-header{
+
+    background:#ff8800 !important;
+    color:#111827 !important;
+    border-bottom:none;
+
+}
+
+.card-dashboard .card-footer{
+
+    border-top:1px solid #374151;
+
+}
+
+.card-dashboard .table{
+
+    color:#f3f4f6;
+
+}
+
+.card-dashboard .table th{
+
+    color:#ff8800;
+    font-weight:600;
+    width:35%;
+
+}
+
+.card-dashboard .table td{
+
+    color:#ffffff;
+
+}
+
+.card-dashboard .table tbody tr{
+
+    border-bottom:1px solid #374151;
+
+}
+
+.card-dashboard .table tbody tr:last-child{
+
+    border-bottom:none;
+
+}
+
+.btn-warning{
+
+    background:#ff8800;
+    border-color:#ff8800;
+    color:#111827;
+    font-weight:600;
+
+}
+
+.btn-warning:hover{
+
+    background:#ff9f1a;
+    border-color:#ff9f1a;
+    color:#111827;
+
+}
+
+.btn-outline-warning{
+
+    border-color:#ff8800;
+    color:#ff8800;
+
+}
+
+.btn-outline-warning:hover{
+
+    background:#ff8800;
+    color:#111827;
+
+}
+</style>
+
+
+
+{% load static %}
+
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+
+        <h1 class="text-light fw-bold">
+            {{ activo.nombre }}
+        </h1>
+
+        <h4 class="text-warning">
+            {{ activo.ticker }}
+        </h4>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card card-dashboard shadow-lg">
+
+                <div class="card-header bg-warning text-dark fw-bold fs-4">
+                    Información del Activo
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless align-middle text-light mb-0">
+
+                        <tbody>
+
+                            <tr>
+                                <th class="text-primary w-50">Ticker</th>
+                                <td>{{ activo.ticker }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="text-primary">ISIN</th>
+                                <td>{{ activo.ISIN }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="text-primary">Código CNV</th>
+                                <td>{{ activo.Codigo_cnv }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="text-primary">Tipo de Activo</th>
+                                <td>{{ activo.get_activo_display }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="text-primary">Mercado</th>
+                                <td>{{ activo.get_Tipo_Mercado_display }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="text-primary">Fecha de Alta</th>
+                                <td>{{ activo.fecha_de_alta|date:"d/m/Y H:i" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="text-primary">Código Interno</th>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        {{ activo.code }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="card-footer bg-transparent text-center py-3">
+
+                    <a href="{% url 'list_mercado' %}"
+                       class="btn btn-warning me-2">
+
+                        ← Volver
+
+                    </a>
+
+                    <a href="{% url 'editar_activo' activo.code%}"
+                       class="btn btn-outline-warning">
+
+                        Editar
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+
+{% extends "Mercado/base.html" %}
+
+{% block titulo %}
+Iniciar sesión
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5">
+
+            <div class="card card-dashboard shadow-lg">
+
+                <div class="card-header bg-warning text-dark text-center">
+
+                    <h3 class="mb-0">
+                        Iniciar sesión
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label text-warning">
+
+                                Usuario
+
+                            </label>
+
+                            {{ form.username }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label text-warning">
+
+                                Contraseña
+
+                            </label>
+
+                            {{ form.password }}
+
+                        </div>
+
+                        {% if form.errors %}
+
+                            <div class="alert alert-danger">
+
+                                Usuario o contraseña incorrectos.
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="d-flex justify-content-between">
+
+                            <a href="{% url 'registro' %}"
+                               class="btn btn-secondary">
+
+                                Registrarme
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-warning">
+
+                                Ingresar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
